@@ -15,10 +15,6 @@ basics:
   github: siyuan-chen
   website: https://example.com
 
-summary:
-  zh: 专注高并发服务与平台化建设的后端工程师，善于用可观测性与自动化把复杂系统做得可演进、可运维。
-  en: Backend engineer focused on high-throughput services and platform building—shipping systems that stay observable, operable, and easy to evolve.
-
 experience:
   - organization: Aurora Labs
     title:

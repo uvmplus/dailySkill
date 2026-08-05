@@ -3,7 +3,7 @@
   "$id": "https://local.skills/resume/schema.json",
   "title": "BilingualResume",
   "type": "object",
-  "required": ["lang_default", "basics"],
+  "required": ["lang_default", "basics", "education"],
   "additionalProperties": false,
   "properties": {
     "lang_default": {
@@ -16,17 +16,29 @@
       "additionalProperties": false,
       "properties": {
         "name": { "$ref": "#/$defs/localized" },
+        "gender": { "$ref": "#/$defs/localized" },
         "title": { "$ref": "#/$defs/localized" },
         "email": { "type": "string" },
         "phone": { "type": "string" },
         "location": { "$ref": "#/$defs/localized" },
+        "avatar": {
+          "type": "string",
+          "description": "Avatar path relative to this resume directory, e.g. assets/avatar.jpg"
+        },
         "website": { "type": "string" },
         "github": { "type": "string" },
         "linkedin": { "type": "string" }
       }
     },
-    "summary": { "$ref": "#/$defs/localized" },
+    "education": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entry" }
+    },
     "experience": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entry" }
+    },
+    "internship": {
       "type": "array",
       "items": { "$ref": "#/$defs/entry" }
     },
@@ -34,13 +46,14 @@
       "type": "array",
       "items": { "$ref": "#/$defs/entry" }
     },
-    "education": {
-      "type": "array",
-      "items": { "$ref": "#/$defs/entry" }
-    },
     "skills": {
       "type": "array",
       "items": { "$ref": "#/$defs/skillGroup" }
+    },
+    "summary": { "$ref": "#/$defs/localized" },
+    "school": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entry" }
     }
   },
   "$defs": {

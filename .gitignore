@@ -5,3 +5,5 @@ node_modules/
 examples/**/out/
 examples/**/*.html
 !examples/**/README.md
+
+generated-resume/

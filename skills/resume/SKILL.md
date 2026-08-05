@@ -1,89 +1,103 @@
 ---
 name: resume
 description: >-
-  Maintains a standard bilingual resume from structured YAML, renders print-ready
-  HTML, polishes wording without inventing facts, and exports A4 PDF. Use when the
-  user mentions 简历, resume, CV, 润色简历, 中英文简历, 导出简历 PDF, or asks to
-  create, edit, translate, or polish a resume.
+  在用户提到简历、resume、创建简历模版、改简历板块/内容块、润色简历时使用。
 ---
 
-# Resume
+支持创建简历模版、修改模版内容块和润色简历。
 
-用结构化双语数据维护一份标准简历：改数据 → 渲染 HTML → 确认后导出 PDF。
+- **创建简历模版**：从零搭出版式与内容结构。例如：「做个简历模版」「新建一份简历」
+- **修改内容块**：修改指定板块的内容或结构。例如：「改项目经历」「把技能换成…」「加一段教育」
+- **润色简历**：在事实不变的前提下改写文案。例如：「润色一下」「这条经历写得更有力」
 
-## 首次使用
+## 创建简历模版
 
-若工作区还没有简历数据，先问清再动手：
+目标：产出可编辑的简历模版（结构清晰、内容块明确）。
 
-1. **输出目录**（默认 `./resume/`）
-2. **默认语言** `zh` 或 `en`
-3. 是否已有经历素材（粘贴旧简历 / 口述要点）
+### 1.需求澄清
 
-然后生成：
+如果用户开始未提供以下信息，向用户询问清楚下述细节：
+- 目标用途（实习、校招、社招之一）
+- 提供可选择的内容块供选择，你可以根据目用途有推荐模块，但不得遗漏模块
 
-- `<out>/data.yaml` — 唯一内容源
-- `<out>/index.html` 或 `resume-<lang>.html` — 预览
+必须包含的内容块：
 
-可先参考仓库样例：`examples/resume/sample/data.yaml`。
+- `basics`：姓名、性别、联系方式（电话和邮箱）、一个放置头像的图片块以及意向岗位
+- `education`：教育经历
 
-## 工作流
+可选内容块：
+- `experience`：工作经历
+- `internship`：实习经历
+- `projects`：项目经历
+- `skills`：技能
+- `summary`：自我评价
+- `school`：在校经历
 
-按用户意图选择：
+### 2.创建工作目录
 
-| 意图 | 动作 |
-|------|------|
-| 新建 | 收集信息 → 写 `data.yaml` → `render.mjs` |
-| 修改 | 只改 `data.yaml`（或用户明确要求的版式 CSS）→ 重渲染 |
-| 润色 | 按 [references/polish.md](references/polish.md) 改文案字段 → 重渲染 → 简述改动 |
-| 切换语言 | `--lang zh\|en` 重渲染；导出文件名与语言一致 |
-| 导出 PDF | 先有对应当前语言的 HTML，再跑 `export-pdf.mjs` |
+1. 在**当前工作目录**创建 `generated-resume/`
+2. 为其生成一个 `name_id`，在 `generated-resume/{name_id}/` 下落地本次简历
+3. `name_id` 来源：根据用户提供的相关信息（如「我的字节简历」「campus-2025」）时，规范化为 `[a-z0-9-]+` 后直接用作 `name_id`；若与已有目录冲突，在末尾追加 `-` + 4 位 hex
 
-**硬性规则**：内容只写在 `data.yaml`；不要把经历散落到多份 HTML 里手改。
+目录结构：
 
-字段说明见 [references/schema.md](references/schema.md)。
-
-## 脚本
-
-技能根目录（本文件所在目录）记为 `$SKILL_ROOT`。首次使用先安装依赖：
-
-```bash
-cd "$SKILL_ROOT" && npm install
-# PDF 导出另需浏览器内核（只需一次）
-npx playwright install chromium
+```text
+generated-resume/{name_id}/
+├── data.yaml          # 唯一内容源
+├── assets/            # 头像等静态资源
+└── export/            # 导出物（如 PDF），按需生成
 ```
 
-### 渲染 HTML
+### 3. 
 
-```bash
-node "$SKILL_ROOT/scripts/render.mjs" <data.yaml> <out.html> [--lang zh|en]
-```
+### 完成标准
 
-未传 `--lang` 时使用 `data.yaml` 的 `lang_default`。
+- 用户能指出「改哪一块」而无需改整份文件结构
+- 说明本次 `name_id` 与路径，并说明下一步可：改某内容块 / 润色 / 导出为pdf
 
-### 导出 PDF
+## 修改模版内容块
 
-```bash
-node "$SKILL_ROOT/scripts/export-pdf.mjs" <in.html> <out.pdf>
-```
+目标：按用户指定，修改相关内容块。
 
-A4、打印背景开启；边距与模板 `@page` 一致。
+### 步骤
 
-## 版式约定
+1. 定位目标 `resume/{name_id}/data.yaml`（及同目录模版文件）；多份时先确认 `name_id`，仅当用户显式指定其他路径时才改用该路径
+2. 确认要修改的内容块
+3. 只更新这些块的字段；不重构无关块，不擅自改版式，除非用户明确要求
+4. 改完用几条 bullet 说明：改了哪一块、改前要点 → 改后要点
 
-- A4 **一页优先**；内容过多先建议删减，再考虑紧凑样式，禁止无脑缩小字号塞页
-- 单栏：姓名/联系方式 → 摘要 → 经历 → 项目 → 教育 → 技能
-- 预览与 PDF 必须同源 HTML
+### 边界
 
-## 润色底线
+- 「帮我整体重做版式」→ 转**创建简历模版**
+- 「写得更专业」但未指定块 → 先问改哪些块，或建议改走**润色**
 
-详见 [references/polish.md](references/polish.md)。摘要：
+## 润色简历
 
-- 不虚构公司、职称、时间、指标
-- 条目尽量「动作 + 对象 + 结果」
-- 中英分别地道，语义对齐
-- 改完用几条 bullet 说明改了什么，供用户确认
+目标：提升表达，但**不要捏造事实**。
+
+细则见 [references/polish.md](references/polish.md)。执行要点：
+
+1. 确认润色范围：全文 / 某内容块 / 某几条 bullet
+2. 中英若并存：分别润色且语义对齐，避免硬译
+3. 条目尽量「动作 + 对象 + 结果」；无数据则不强行加数字
+4. 结束后列出变更点，供用户确认；用户否决过的措辞不要改回
+
+## 组合示例
+
+- 「从零做一份简历」→ 创建模版（可内嵌初稿内容）→ 询问是否需要修改
+- 「只把项目经历改一下」→ 修改内容块（`projects`）
+- 「润色摘要和最近一段工作」→ 润色（限定块）
+- 「新建模版，然后把我这段经历填进去并润色」→ 创建模版 → 修改内容块 → 润色
+
+## 共通约定
+
+- 双语字段用 `{ zh, en }`；专有名词可用单字段（见 schema）
+- 一页优先（若涉及排版）：内容过多先建议删减，禁止无脑缩小字号硬塞
+- 真实个人信息只写在用户工作区，不写入本 skill 仓库
 
 ## 资源
 
-- 模板：[assets/standard.html](assets/standard.html)、[assets/print.css](assets/print.css)
+- 字段说明：[references/schema.md](references/schema.md)
+- 润色细则：[references/polish.md](references/polish.md)
 - Schema：[schemas/resume.schema.json](schemas/resume.schema.json)
+

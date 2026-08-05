@@ -1,18 +1,35 @@
 # Resume data schema
 
-权威机器可读定义见 [schemas/resume.schema.json](../schemas/resume.schema.json)。
+权威可读定义见 [schemas/resume.schema.json](../schemas/resume.schema.json)。
 
 ## 顶层
 
+| 字段 | 类型 | 必选 | 说明 |
+|------|------|------|------|
+| `lang_default` | `zh` \| `en` | 是 | 未指定 `--lang` 时的渲染语言 |
+| `basics` | object | 是 | 姓名、性别、联系方式、头像、意向岗位 |
+| `education` | Entry[] | 是 | 教育经历 |
+| `experience` | Entry[] | 否 | 工作经历 |
+| `internship` | Entry[] | 否 | 实习经历 |
+| `projects` | Entry[] | 否 | 项目经历 |
+| `skills` | SkillGroup[] | 否 | 技能分组 |
+| `summary` | Localized | 否 | 自我评价 |
+| `school` | Entry[] | 否 | 在校经历 |
+
+## basics
+
 | 字段 | 类型 | 说明 |
 |------|------|------|
-| `lang_default` | `zh` \| `en` | 未指定 `--lang` 时的渲染语言 |
-| `basics` | object | 姓名、头衔、联系方式 |
-| `summary` | Localized | 一句话/短段摘要 |
-| `experience` | Entry[] | 工作经历 |
-| `projects` | Entry[] | 项目经历（可空） |
-| `education` | Entry[] | 教育 |
-| `skills` | SkillGroup[] | 技能分组 |
+| `name` | Localized | 姓名（必填） |
+| `gender` | Localized | 性别 |
+| `title` | Localized | 意向岗位 |
+| `email` | string | 邮箱 |
+| `phone` | string | 电话 |
+| `location` | Localized | 所在地 |
+| `avatar` | string | 头像路径，相对本次简历目录（如 `assets/avatar.jpg`） |
+| `website` | string | 个人站点 |
+| `github` | string | GitHub 用户名或 URL |
+| `linkedin` | string | LinkedIn URL |
 
 ## Localized 文案
 
@@ -31,6 +48,8 @@ company: Acme Inc.
 渲染某语言时：优先取该语言键；没有则回退到另一语言；再没有则用字符串本身或 `text` 字段。
 
 ## Entry
+
+用于 `education` / `experience` / `internship` / `projects` / `school`：
 
 ```yaml
 - organization: Acme Inc.          # 或 { zh, en }
@@ -55,10 +74,8 @@ company: Acme Inc.
 用户工作区推荐：
 
 ```text
-resume/
+generated-resume/{name_id}/
 ├── data.yaml
-├── resume-zh.html
-├── resume-en.html
-├── resume-zh.pdf
-└── resume-en.pdf
+├── assets/
+└── export/
 ```

@@ -39,17 +39,21 @@ function labels(lang) {
     return {
       summary: "Summary",
       experience: "Experience",
+      internship: "Internship",
       projects: "Projects",
       education: "Education",
+      school: "Campus Experience",
       skills: "Skills",
       present: "Present",
     };
   }
   return {
-    summary: "摘要",
-    experience: "经历",
-    projects: "项目",
-    education: "教育",
+    summary: "自我评价",
+    experience: "工作经历",
+    internship: "实习经历",
+    projects: "项目经历",
+    education: "教育经历",
+    school: "在校经历",
     skills: "技能",
     present: "至今",
   };
@@ -82,6 +86,7 @@ function contactBits(basics, lang) {
           : `<span>${text}</span>`,
     );
   };
+  push(null, pick(basics.gender, lang), null);
   push(null, basics.email, basics.email ? `mailto:${basics.email}` : null);
   push(null, basics.phone, null);
   push(null, pick(basics.location, lang), null);
@@ -163,19 +168,27 @@ function buildBody(data, lang) {
   const name = pick(basics.name, lang);
   const title = pick(basics.title, lang);
   const summary = pick(data.summary, lang);
+  const avatar = basics.avatar
+    ? `<img class="avatar" src="${esc(basics.avatar)}" alt="" />`
+    : "";
 
   const header = `<header class="header">
-  <h1 class="name">${esc(name)}</h1>
-  ${title ? `<p class="title">${esc(title)}</p>` : ""}
-  <div class="contact">${contactBits(basics, lang)}</div>
+  <div class="header-main">
+    <h1 class="name">${esc(name)}</h1>
+    ${title ? `<p class="title">${esc(title)}</p>` : ""}
+    <div class="contact">${contactBits(basics, lang)}</div>
+  </div>
+  ${avatar}
 </header>`;
 
   return [
     header,
     section(L.summary, summary ? `<p class="summary">${esc(summary)}</p>` : ""),
     section(L.experience, renderEntries(data.experience, lang, L)),
+    section(L.internship, renderEntries(data.internship, lang, L)),
     section(L.projects, renderEntries(data.projects, lang, L)),
     section(L.education, renderEntries(data.education, lang, L)),
+    section(L.school, renderEntries(data.school, lang, L)),
     section(L.skills, renderSkills(data.skills, lang)),
   ]
     .filter(Boolean)
