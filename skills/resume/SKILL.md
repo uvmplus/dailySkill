@@ -19,6 +19,7 @@ description: >-
 如果用户开始未提供以下信息，向用户询问清楚下述细节：
 - 目标用途（实习、校招、社招之一）
 - 提供可选择的内容块供选择，你可以根据目用途有推荐模块，但不得遗漏模块
+- 期望风格，可根据已有模版提供给用户一些选择
 
 必须包含的内容块：
 
@@ -48,7 +49,44 @@ generated-resume/{name_id}/
 └── export/            # 导出物（如 PDF），按需生成
 ```
 
-### 3. 
+### 3. 应用风格模预览
+
+1. 根据第 1 步的「期望风格」选定一个内置模版 id，写入 `data.yaml` 的 `style` 字段
+2. 用选定模版渲染 `export/` 下的预览 HTML
+3. 用户要换版式时，只切换 `style` 并重渲染；禁止为改风格去改内容块或另起一套 CSS
+
+内置模版（`$SKILL_ROOT/assets/templates/`）：
+
+| id | 说明 |
+|----|------|
+| `classic` | 单栏、强调色标题线，默认 |
+| `compact` | 更紧凑的单栏，适合内容偏多时保一页 |
+| `peach` | 粉桃左侧栏双栏（头像/联系/意向/评价在左，经历在右） |
+| `azure` | 蓝调顶栏双栏（圆形头像顶栏，左意向+评价，右经历） |
+
+未指定时默认 `classic`。
+
+首次使用安装依赖：
+```bash
+cd "$SKILL_ROOT" && npm install
+# 仅导出 PDF 时需要浏览器内核（装一次即可）
+npx playwright install chromium
+```
+
+渲染预览 HTML：
+
+```bash
+node "$SKILL_ROOT/scripts/render.mjs" \
+  generated-resume/{name_id}/data.yaml \
+  generated-resume/{name_id}/export/resume-zh.html \
+  --lang zh
+
+# 临时覆盖风格
+node "$SKILL_ROOT/scripts/render.mjs" \
+  generated-resume/{name_id}/data.yaml \
+  generated-resume/{name_id}/export/resume-zh.html \
+  --lang zh --style compact
+```
 
 ### 完成标准
 
@@ -82,12 +120,13 @@ generated-resume/{name_id}/
 3. 条目尽量「动作 + 对象 + 结果」；无数据则不强行加数字
 4. 结束后列出变更点，供用户确认；用户否决过的措辞不要改回
 
-## 组合示例
-
-- 「从零做一份简历」→ 创建模版（可内嵌初稿内容）→ 询问是否需要修改
-- 「只把项目经历改一下」→ 修改内容块（`projects`）
-- 「润色摘要和最近一段工作」→ 润色（限定块）
-- 「新建模版，然后把我这段经历填进去并润色」→ 创建模版 → 修改内容块 → 润色
+## 导出为pdf
+输入须为已渲染的 HTML：
+```bash
+node "$SKILL_ROOT/scripts/export-pdf.mjs" \
+  generated-resume/{name_id}/export/resume-zh.html \
+  generated-resume/{name_id}/export/resume-zh.pdf
+```
 
 ## 共通约定
 
@@ -97,6 +136,7 @@ generated-resume/{name_id}/
 
 ## 资源
 
+- 风格模版：[assets/templates/](assets/templates/)
 - 字段说明：[references/schema.md](references/schema.md)
 - 润色细则：[references/polish.md](references/polish.md)
 - Schema：[schemas/resume.schema.json](schemas/resume.schema.json)

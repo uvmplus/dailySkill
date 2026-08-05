@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{DOC_TITLE}}</title>
+    <style>
+@page {
+  size: A4;
+  margin: 0;
+}
+
+:root {
+  --ink: #1e2430;
+  --muted: #5a6472;
+  --accent: #3b6fd4;
+  --accent-soft: #6b8fd9;
+  --line: #d8dee8;
+  --page-bg: #f7f8fb;
+  --page-width: 210mm;
+  --font-sans: "Source Han Sans SC", "Noto Sans SC", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "IBM Plex Sans", "Segoe UI",
+    sans-serif;
+  --font-en: "IBM Plex Sans", "Source Sans 3", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  background: #e4e8ef;
+  font-family: var(--font-sans);
+  font-size: 9.5pt;
+  line-height: 1.45;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body[data-lang="en"] {
+  font-family: var(--font-en);
+}
+
+.page {
+  position: relative;
+  width: var(--page-width);
+  min-height: 297mm;
+  margin: 16px auto;
+  padding: 14mm 14mm 16mm;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(247, 248, 251, 0.9)),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(180, 190, 210, 0.04) 2px,
+      rgba(180, 190, 210, 0.04) 3px
+    ),
+    var(--page-bg);
+  box-shadow: 0 8px 28px rgba(30, 40, 60, 0.12);
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Decorative blobs */
+.deco-blob-tr,
+.deco-blob-bl {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.deco-blob-tr {
+  top: -18mm;
+  right: -14mm;
+  width: 72mm;
+  height: 72mm;
+  background:
+    radial-gradient(ellipse 55% 48% at 42% 55%, #5b7fd4 0%, transparent 70%),
+    radial-gradient(ellipse 40% 50% at 68% 38%, #8aa4e0 0%, transparent 68%),
+    radial-gradient(ellipse 45% 40% at 55% 72%, #6b8fd9 0%, transparent 65%);
+  opacity: 0.85;
+  filter: blur(0.3px);
+  transform: rotate(12deg);
+}
+
+.deco-blob-bl {
+  bottom: -20mm;
+  left: -16mm;
+  width: 68mm;
+  height: 68mm;
+  background:
+    radial-gradient(ellipse 50% 45% at 55% 45%, #6b8fd9 0%, transparent 70%),
+    radial-gradient(ellipse 42% 48% at 35% 60%, #8aa4e0 0%, transparent 68%),
+    radial-gradient(ellipse 38% 40% at 62% 35%, #a8bce8 0%, transparent 65%);
+  opacity: 0.8;
+  transform: rotate(-8deg);
+}
+
+.header,
+.columns {
+  position: relative;
+  z-index: 1;
+}
+
+/* Header */
+.header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.avatar {
+  width: 78px;
+  height: 78px;
+  object-fit: cover;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #c8d4ec;
+  box-shadow: 0 0 0 3px rgba(59, 111, 212, 0.15);
+}
+
+.avatar--placeholder {
+  background: linear-gradient(145deg, #b8c8e8, #8aa0d0);
+}
+
+.header-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.name {
+  font-size: 22pt;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  line-height: 1.15;
+}
+
+.contact-inline {
+  font-size: 9pt;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0;
+}
+
+.contact-inline .sep {
+  margin: 0 8px;
+  color: #b0b8c4;
+}
+
+/* Two columns */
+.columns {
+  display: grid;
+  grid-template-columns: 58mm 1fr;
+  gap: 0 12mm;
+  align-items: start;
+}
+
+.sidebar .section + .section,
+.main .section + .section {
+  margin-top: 12px;
+}
+
+.section-title {
+  font-size: 12pt;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+body[data-lang="en"] .section-title {
+  letter-spacing: 0.04em;
+}
+
+.intent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 9pt;
+}
+
+.intent-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.intent-label {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.intent-value {
+  color: var(--muted);
+}
+
+.summary {
+  font-size: 9pt;
+  color: var(--muted);
+  text-align: justify;
+  line-height: 1.55;
+}
+
+.entry + .entry {
+  margin-top: 8px;
+}
+
+.entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  align-items: baseline;
+}
+
+.entry-org {
+  font-weight: 700;
+  font-size: 10pt;
+  color: var(--ink);
+}
+
+.entry-meta {
+  font-size: 8.5pt;
+  color: var(--muted);
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.entry-role {
+  font-size: 9pt;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+.bullets {
+  margin: 4px 0 0 1.1em;
+  padding: 0;
+  list-style: disc;
+}
+
+.bullets li {
+  margin: 2px 0;
+  color: var(--ink);
+}
+
+.bullets li::marker {
+  color: var(--accent-soft);
+}
+
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: 5em 1fr;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.skill-cat {
+  font-weight: 700;
+  font-size: 9pt;
+}
+
+.skill-items {
+  color: var(--muted);
+  font-size: 9pt;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff;
+  }
+
+  .page {
+    width: auto;
+    min-height: 297mm;
+    margin: 0;
+    box-shadow: none;
+  }
+}
+    </style>
+  </head>
+  <body data-lang="{{LANG}}">
+    <main class="page">
+{{BODY}}
+    </main>
+  </body>
+</html>

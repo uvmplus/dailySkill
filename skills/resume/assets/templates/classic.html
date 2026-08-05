@@ -1,3 +1,10 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{DOC_TITLE}}</title>
+    <style>
 @page {
   size: A4;
   margin: 12mm 14mm;
@@ -215,3 +222,11 @@ body[data-lang="zh"] .section-title {
     box-shadow: none;
   }
 }
+    </style>
+  </head>
+  <body data-lang="{{LANG}}">
+    <main class="page">
+{{BODY}}
+    </main>
+  </body>
+</html>

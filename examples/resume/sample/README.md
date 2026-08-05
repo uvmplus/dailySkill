@@ -24,9 +24,15 @@ node skills/resume/scripts/render.mjs \
   examples/resume/sample/data.yaml \
   examples/resume/sample/out/resume-en.html \
   --lang en
+
+# 可选：覆盖 data.yaml 中的 style（classic | compact）
+node skills/resume/scripts/render.mjs \
+  examples/resume/sample/data.yaml \
+  examples/resume/sample/out/resume-zh-compact.html \
+  --lang zh --style compact
 ```
 
-浏览器打开生成的 HTML 即可预览。
+浏览器打开生成的 HTML 即可预览。风格模版见 `skills/resume/assets/templates/`。
 
 ## 导出 PDF
 

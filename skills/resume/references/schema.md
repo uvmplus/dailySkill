@@ -7,6 +7,7 @@
 | 字段 | 类型 | 必选 | 说明 |
 |------|------|------|------|
 | `lang_default` | `zh` \| `en` | 是 | 未指定 `--lang` 时的渲染语言 |
+| `style` | string | 否 | 内置风格模版 id（默认 `classic`；见 `assets/templates/`：`classic` / `compact` / `peach` / `azure`） |
 | `basics` | object | 是 | 姓名、性别、联系方式、头像、意向岗位 |
 | `education` | Entry[] | 是 | 教育经历 |
 | `experience` | Entry[] | 否 | 工作经历 |
@@ -25,7 +26,10 @@
 | `title` | Localized | 意向岗位 |
 | `email` | string | 邮箱 |
 | `phone` | string | 电话 |
-| `location` | Localized | 所在地 |
+| `location` | Localized | 所在地 / 意向城市 |
+| `age` | Localized | 年龄（可选，侧栏类模版会展示） |
+| `salary` | Localized | 期望薪资（可选） |
+| `job_type` | Localized | 求职类型，如全职/实习（可选） |
 | `avatar` | string | 头像路径，相对本次简历目录（如 `assets/avatar.jpg`） |
 | `website` | string | 个人站点 |
 | `github` | string | GitHub 用户名或 URL |

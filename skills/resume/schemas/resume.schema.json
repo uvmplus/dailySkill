@@ -10,6 +10,11 @@
       "type": "string",
       "enum": ["zh", "en"]
     },
+    "style": {
+      "type": "string",
+      "description": "Built-in template id under assets/templates/ (e.g. classic, compact, peach, azure)",
+      "minLength": 1
+    },
     "basics": {
       "type": "object",
       "required": ["name"],
@@ -21,6 +26,9 @@
         "email": { "type": "string" },
         "phone": { "type": "string" },
         "location": { "$ref": "#/$defs/localized" },
+        "age": { "$ref": "#/$defs/localized" },
+        "salary": { "$ref": "#/$defs/localized" },
+        "job_type": { "$ref": "#/$defs/localized" },
         "avatar": {
           "type": "string",
           "description": "Avatar path relative to this resume directory, e.g. assets/avatar.jpg"
