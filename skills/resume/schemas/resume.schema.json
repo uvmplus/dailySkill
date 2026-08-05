@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.skills/resume/schema.json",
+  "title": "BilingualResume",
+  "type": "object",
+  "required": ["lang_default", "basics"],
+  "additionalProperties": false,
+  "properties": {
+    "lang_default": {
+      "type": "string",
+      "enum": ["zh", "en"]
+    },
+    "basics": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "$ref": "#/$defs/localized" },
+        "title": { "$ref": "#/$defs/localized" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "location": { "$ref": "#/$defs/localized" },
+        "website": { "type": "string" },
+        "github": { "type": "string" },
+        "linkedin": { "type": "string" }
+      }
+    },
+    "summary": { "$ref": "#/$defs/localized" },
+    "experience": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entry" }
+    },
+    "projects": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entry" }
+    },
+    "education": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entry" }
+    },
+    "skills": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/skillGroup" }
+    }
+  },
+  "$defs": {
+    "localized": {
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "zh": { "type": "string" },
+            "en": { "type": "string" },
+            "text": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "organization": { "$ref": "#/$defs/localized" },
+        "title": { "$ref": "#/$defs/localized" },
+        "location": { "$ref": "#/$defs/localized" },
+        "start": { "type": "string" },
+        "end": { "type": "string" },
+        "bullets": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/localized" }
+        },
+        "url": { "type": "string" }
+      }
+    },
+    "skillGroup": {
+      "type": "object",
+      "required": ["category", "items"],
+      "additionalProperties": false,
+      "properties": {
+        "category": { "$ref": "#/$defs/localized" },
+        "items": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/localized" }
+        }
+      }
+    }
+  }
+}

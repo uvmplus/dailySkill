@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.pdf
+.playwright/
+examples/**/out/
+examples/**/*.html
+!examples/**/README.md

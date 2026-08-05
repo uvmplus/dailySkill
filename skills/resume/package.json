@@ -1,0 +1,10 @@
+{
+  "name": "resume-skill",
+  "private": true,
+  "type": "module",
+  "description": "Dependencies for resume skill scripts (render + PDF export)",
+  "dependencies": {
+    "playwright": "^1.52.0",
+    "yaml": "^2.7.1"
+  }
+}

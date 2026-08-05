@@ -1,0 +1,95 @@
+lang_default: zh
+
+basics:
+  name:
+    zh: 陈思远
+    en: Siyuan Chen
+  title:
+    zh: 高级后端工程师
+    en: Senior Backend Engineer
+  email: siyuan.chen@example.com
+  phone: "+86 138-0000-0000"
+  location:
+    zh: 上海
+    en: Shanghai
+  github: siyuan-chen
+  website: https://example.com
+
+summary:
+  zh: 专注高并发服务与平台化建设的后端工程师，善于用可观测性与自动化把复杂系统做得可演进、可运维。
+  en: Backend engineer focused on high-throughput services and platform building—shipping systems that stay observable, operable, and easy to evolve.
+
+experience:
+  - organization: Aurora Labs
+    title:
+      zh: 高级后端工程师
+      en: Senior Backend Engineer
+    location:
+      zh: 上海
+      en: Shanghai
+    start: "2022-03"
+    end: present
+    bullets:
+      - zh: 主导订单与库存服务拆分，将峰值 QPS 从 2k 提升到 12k，P99 延迟下降 45%。
+        en: Led order/inventory service split; raised peak QPS from 2k to 12k and cut P99 latency by 45%.
+      - zh: 搭建统一事件总线与重试策略，故障恢复时间从小时级降到 15 分钟内。
+        en: Built a shared event bus with retry policies, cutting recovery time from hours to under 15 minutes.
+      - zh: 推动 OpenTelemetry 全链路接入，线上定位问题平均耗时缩短约 40%。
+        en: Rolled out OpenTelemetry end-to-end, reducing mean time to diagnose production issues by ~40%.
+
+  - organization: Northwind Soft
+    title:
+      zh: 后端工程师
+      en: Backend Engineer
+    location:
+      zh: 杭州
+      en: Hangzhou
+    start: "2019-07"
+    end: "2022-02"
+    bullets:
+      - zh: 负责账户与权限服务，支撑 3 个业务线共用身份体系，月活账号超过 80 万。
+        en: Owned account and authorization services shared by 3 product lines (800k+ MAU accounts).
+      - zh: 设计基于 PostgreSQL 的审计日志方案，满足等保抽查要求且查询 P95 < 200ms。
+        en: Designed a PostgreSQL audit-log path that met compliance checks with P95 query latency under 200ms.
+
+projects:
+  - organization:
+      zh: 内部开发者平台
+      en: Internal Developer Platform
+    title:
+      zh: 核心贡献者
+      en: Core contributor
+    start: "2023-01"
+    end: "2024-06"
+    bullets:
+      - zh: 实现一键环境开通与配置模板，新服务上线准备时间从 2 天降到半天。
+        en: Shipped one-click env provisioning and config templates, cutting new-service setup from 2 days to half a day.
+      - zh: 用 Go 编写部署 CLI，集成镜像构建、金丝雀与回滚，周部署次数提升 3 倍。
+        en: Wrote a Go deploy CLI with build, canary, and rollback flows; weekly deploys increased 3x.
+
+education:
+  - organization:
+      zh: 某理工大学
+      en: Example University of Technology
+    title:
+      zh: 计算机科学与技术 · 学士
+      en: B.S. in Computer Science
+    start: "2015-09"
+    end: "2019-06"
+    bullets:
+      - zh: 主修分布式系统与数据库；毕业设计为简易消息队列。
+        en: Focused on distributed systems and databases; capstone built a minimal message queue.
+
+skills:
+  - category:
+      zh: 语言
+      en: Languages
+    items: [Go, TypeScript, Python, SQL]
+  - category:
+      zh: 后端与数据
+      en: Backend & Data
+    items: [PostgreSQL, Redis, Kafka, gRPC]
+  - category:
+      zh: 平台与观测
+      en: Platform & Observability
+    items: [Kubernetes, OpenTelemetry, GitHub Actions, Terraform]
